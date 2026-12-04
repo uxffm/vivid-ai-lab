@@ -3,9 +3,10 @@ import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer.astro';
+import AccordionModule from '../components/AccordionModule.astro';
 
-const pageTitle = "KI Beratung  – Strategische KI-Integration | KI Agentur";
-const pageDescription = "Professionelle KI-Beratung in Frankfurt: Wir helfen Ihnen, künstliche Intelligenz strategisch in Ihr Unternehmen zu integrieren. Individuelle Beratung für nachhaltige Erfolge.";
+const pageTitle = "KI Beratung Frankfurt | Strategie, AI Act & Umsetzung – FAI";
+const pageDescription = "KI-Beratung in Frankfurt am Main: Potenzialanalyse, KI-Strategie, AI-Act-konforme Umsetzung und Schulungen für Mittelstand und Finanzbranche. Jetzt Erstgespräch sichern.";
 
 const alternates = [
   { hreflang: "de", href: "/ki-beratung/" },
@@ -13,73 +14,110 @@ const alternates = [
   { hreflang: "x-default", href: "/ki-beratung/" },
 ];
 
-const serviceSchema = {
+const focus = [
+  { t: "KI-Potenzialanalyse", d: "Wo lohnt sich KI in Ihren Prozessen? Wir identifizieren Quick Wins und strategische Projekte." },
+  { t: "KI-Strategie & Roadmap", d: "Priorisierte Anwendungsfälle, Budget, Zeitplan und Verantwortlichkeiten." },
+  { t: "Tool- und Modellauswahl", d: "Vergleich von Plattformen, APIs, Microsoft Copilot, Open-Source-Modellen und individuellen Lösungen." },
+  { t: "Prozessautomatisierung", d: 'Routineaufgaben mit generativer KI und KI-Agenten automatisieren – mehr dazu auf unserer Seite <a href="/ki-automatisierung/" class="text-foreground underline underline-offset-4">KI Automatisierung Agentur</a>.' },
+  { t: "AI-Act-Compliance & KI-Governance", d: "Risikoeinstufung, KI-Richtlinien, Dokumentationspflichten." },
+  { t: "Schulungen & Change Management", d: "KI-Kompetenz für Ihre Mitarbeitenden – inklusive der Schulungspflicht nach Art. 4 AI Act." },
+  { t: "Pilotprojekte (Proof of Concept)", d: "Schnelle Prototypen, die den Business Case validieren, bevor Sie größer investieren." },
+];
+
+const steps = [
+  { n: "Schritt 1", t: "Discovery-Workshop", d: "Vor Ort in Frankfurt oder remote: Wir analysieren Ihre Prozesse, Daten und Ziele und finden konkrete KI-Potenziale.", li: ["Analyse bestehender Workflows und Datenquellen", "Erste Einschätzung zu Datenschutz und AI-Act-Risikoklassen", "Priorisierung nach ROI und Aufwand"] },
+  { n: "Schritt 2", t: "KI-Strategie & Roadmap", d: "Gemeinsam entwickeln wir einen umsetzbaren Plan mit klaren Meilensteinen.", li: ["Bewertung der Anwendungsfälle", "Empfehlung zu Tools, Modellen und Hosting (Cloud, EU-Hosting oder On-Premise)", "Phasenplan mit Quick Wins und Budgetrahmen"] },
+  { n: "Schritt 3", t: "Umsetzung & Enablement", d: "Wir begleiten die Einführung und befähigen Ihr Team zur eigenständigen Nutzung.", li: ["Begleitung von Pilotprojekten bis zum produktiven Betrieb", "KI-Schulungen und Workshops für Fachabteilungen und Führungskräfte", "Monitoring, Erfolgsmessung und Optimierung"] },
+];
+
+const compliance = [
+  { t: "EU AI Act (KI-Verordnung)", d: "Einordnung Ihrer Anwendungen in die Risikoklassen, Ableitung der Pflichten und Aufbau einer schlanken KI-Governance." },
+  { t: "KI-Kompetenz nach Art. 4 AI Act", d: "Seit Februar 2025 müssen Unternehmen sicherstellen, dass Mitarbeitende, die KI-Systeme nutzen, ausreichend geschult sind. Unsere Schulungen decken das ab." },
+  { t: "DSGVO & Datenschutz", d: "Auftragsverarbeitungsverträge (AVV), EU-Hosting, Datenminimierung, Audit-Trails und sichere API-Nutzung." },
+  { t: "Betriebsrat", d: "Wir bereiten die Einführung so vor, dass Mitbestimmungsfragen früh geklärt sind." },
+  { t: "Finanzbranche", d: "Für Banken, Versicherungen und Finanzdienstleister am Standort Frankfurt berücksichtigen wir zusätzlich aufsichtsrechtliche Anforderungen wie BaFin-Vorgaben und DORA." },
+];
+
+const industries = [
+  { t: "Banken, Versicherungen & FinTech", d: "Dokumentenprüfung, KYC-Unterstützung, interne Wissensassistenten" },
+  { t: "Mittelstand & Industrie", d: "Angebotserstellung, Wissensmanagement, Kundenservice-Automatisierung" },
+  { t: "Logistik & Handel", d: "Auftragsverarbeitung, E-Mail-Klassifizierung, Prognosen" },
+  { t: "Kanzleien & Steuerberatung", d: "Recherche, Vertragsanalyse, Mandantenkommunikation" },
+];
+
+const useCases = [
+  "Interner Wissensassistent (RAG) auf Basis Ihrer eigenen Dokumente",
+  'Chatbots und <a href="/ki-rezeption/" class="text-foreground underline underline-offset-4">KI-Rezeption</a> für Kundenanfragen',
+  "Dokumentenautomatisierung und intelligente Datenextraktion",
+  "KI-Agenten, die mehrstufige Aufgaben selbstständig erledigen",
+  "Content-Erstellung, Übersetzung und Zusammenfassungen",
+  "Predictive Analytics und KI-gestützte Datenauswertung",
+  "Sentiment-Analyse von Kundenfeedback",
+];
+
+const tech = [
+  "<strong>Large Language Models (LLM):</strong> aktuelle Modelle von OpenAI (GPT), Anthropic (Claude), Google (Gemini) und Mistral",
+  "<strong>Microsoft 365 Copilot</strong> für Unternehmen, die auf Microsoft setzen",
+  '<strong>Open-Source- und lokale Modelle</strong> (z. B. Llama, Mistral) für den Betrieb On-Premise oder in deutscher Cloud – mehr auf unserer Seite <a href="/ki-modelle-lokal/" class="text-foreground underline underline-offset-4">Lokale KI Modelle für Unternehmen</a>',
+  "<strong>Retrieval Augmented Generation (RAG)</strong> mit Vektor-Datenbanken wie pgvector, Weaviate oder Pinecone",
+  "<strong>Automatisierungsplattformen</strong> wie n8n, Make oder Power Automate",
+];
+
+const benefits = [
+  "Keine kostspieligen Fehlentscheidungen bei Tools und Anbietern",
+  "Schnellerer ROI durch fokussierte Umsetzung",
+  "AI-Act- und DSGVO-konform von Anfang an",
+  "Ein Team, das KI eigenständig und sicher nutzen kann",
+  "Transparente Dokumentation aller Entscheidungen",
+  "Persönliche Ansprechpartner in Frankfurt",
+];
+
+const faqs = [
+  { title: "Was kostet eine KI-Beratung?", text: ["Das hängt vom Umfang ab. Ein Discovery-Workshop ist ein überschaubarer Einstieg; danach entscheiden Sie, ob Sie weitermachen. Im kostenlosen Erstgespräch erhalten Sie eine transparente Einschätzung."] },
+  { title: "Wie lange dauert es bis zu ersten Ergebnissen?", text: ["Erste Quick Wins sind oft nach wenigen Wochen umgesetzt. Wie lange eine vollständige KI-Strategie mit Roadmap dauert, hängt vom Umfang ab – im Erstgespräch nennen wir Ihnen einen realistischen Zeitrahmen."] },
+  { title: "Was bedeutet der EU AI Act für mein Unternehmen?", text: ["Die meisten Anwendungen im Büroalltag fallen in niedrige Risikoklassen. Trotzdem gelten Pflichten, etwa zur KI-Kompetenz Ihrer Mitarbeitenden. Wir zeigen Ihnen, welche Anforderungen für Ihre konkreten Anwendungsfälle gelten."] },
+  { title: "Können wir KI nutzen, ohne Daten an US-Anbieter zu geben?", text: ["Ja. Je nach Anforderung setzen wir auf EU-Hosting, europäische Anbieter oder lokale Modelle, die vollständig in Ihrer eigenen Infrastruktur laufen."] },
+  { title: "Beraten Sie vor Ort in Frankfurt?", text: ["Ja, Workshops führen wir gern bei Ihnen vor Ort in Frankfurt und im Rhein-Main-Gebiet durch – oder remote, wenn Ihnen das lieber ist."] },
+  { title: "Brauchen wir eigene Data Scientists?", text: ["Nein. Für die meisten Anwendungsfälle reicht es, wenn Ihr Team die Tools sicher bedienen kann. Dafür sorgen unsere Schulungen."] },
+  { title: "Gibt es Fördermittel für KI-Projekte?", text: ["Für KMU gibt es verschiedene Förderprogramme auf Bundes- und Landesebene. Wir prüfen gemeinsam, was für Sie infrage kommt."] },
+];
+
+const graph = {
   "@context": "https://schema.org",
-  "@type": "Service",
-  "serviceType": "KI-Beratung",
-  "name": "KI Beratung Frankfurt",
-  "description": pageDescription,
-  "provider": {
-    "@type": "Organization",
-    "name": "KI Frankfurt",
-    "url": "https://frankfurt-ai.de",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Frankfurt am Main",
-      "addressRegion": "Hessen",
-      "addressCountry": "DE"
-    }
-  },
-  "areaServed": {
-    "@type": "Country",
-    "name": "Deutschland"
-  },
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "KI-Beratungsleistungen",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "KI-Potenzialanalyse",
-          "description": "Identifikation von Quick Wins und strategischen KI-Projekten"
-        }
+  "@graph": [
+    {
+      "@type": "Service",
+      "serviceType": "KI-Beratung",
+      "name": "KI Beratung Frankfurt",
+      "description": pageDescription,
+      "provider": {
+        "@type": "Organization",
+        "name": "KI Frankfurt",
+        "url": "https://frankfurt-ai.de",
+        "address": { "@type": "PostalAddress", "addressLocality": "Frankfurt am Main", "addressRegion": "Hessen", "addressCountry": "DE" }
       },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Tool-Evaluation",
-          "description": "Vergleich von KI-Plattformen, APIs und Custom Solutions"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Prozessoptimierung",
-          "description": "Automatisierung von Routineaufgaben mit KI-Unterstützung"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Change Management",
-          "description": "Vorbereitung von Teams auf KI-gestützte Workflows"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Pilotprojekte",
-          "description": "Schnelle POCs zur Validierung von Business Cases"
-        }
+      "areaServed": [
+        { "@type": "City", "name": "Frankfurt am Main" },
+        { "@type": "Place", "name": "Rhein-Main-Gebiet" }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "KI-Beratungsleistungen",
+        "itemListElement": focus.map((f) => ({
+          "@type": "Offer",
+          "itemOffered": { "@type": "Service", "name": f.t, "description": f.d.replace(/<[^>]+>/g, "") }
+        }))
       }
-    ]
-  }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": faqs.map((f) => ({
+        "@type": "Question",
+        "name": f.title,
+        "acceptedAnswer": { "@type": "Answer", "text": f.text.join(" ") }
+      }))
+    }
+  ]
 };
 ---
 
@@ -88,7 +126,7 @@ const serviceSchema = {
   description={pageDescription}
   image="/src/assets/ai-hero-image.jpg"
   type="website"
-  customSchema={serviceSchema}
+  customSchema={graph}
   lang="de"
   alternates={alternates}
 >
@@ -123,154 +161,158 @@ const serviceSchema = {
       <div class="relative z-10 max-w-7xl mx-auto px-6">
         <div class="max-w-3xl mx-auto text-center">
           <h1 class="text-4xl md:text-6xl font-bold leading-tight">
-            KI Beratung Frankfurt
+            KI Beratung Frankfurt – Künstliche Intelligenz mit Plan statt Hype
           </h1>
           <p class="mt-6 text-lg md:text-xl text-muted-foreground">
-            Strategische KI-Beratung für nachhaltigen Unternehmenserfolg. Wir analysieren Ihr Geschäft, identifizieren Potenziale und begleiten Sie von der ersten Idee bis zur erfolgreichen Implementierung – mit klarem Fokus auf messbare Ergebnisse.
-            Unser Ansatz: Praxisnahe Workshops, realistische Roadmaps und hands-on Unterstützung. Wir helfen Ihnen, KI-Tools sinnvoll einzusetzen und Ihre Prozesse nachhaltig zu optimieren.
+            Sie wollen Künstliche Intelligenz sinnvoll im Unternehmen einsetzen, wissen aber nicht, wo Sie anfangen sollen? Als KI-Beratung aus Frankfurt am Main begleiten wir Mittelstand, Finanzdienstleister und Unternehmen im gesamten Rhein-Main-Gebiet von der ersten Idee bis zur produktiven Lösung – rechtssicher nach EU AI Act und DSGVO, mit messbarem Nutzen und ohne lange Vertragsbindung.
+          </p>
+          <p class="mt-4 text-lg md:text-xl text-muted-foreground">
+            Unser Ansatz: praxisnahe Workshops vor Ort in Frankfurt oder remote, eine realistische KI-Roadmap und hands-on Unterstützung bei der Umsetzung.
           </p>
           <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
             <a href="#kontakt" class="inline-flex items-center justify-center px-6 py-3 rounded-[5px] bg-primary text-primary-foreground transition-colors">
-              Kostenlose Erstberatung
+              Kostenloses Erstgespräch vereinbaren
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Intro Text -->
+    <!-- Nutzen + Schwerpunkte -->
     <section class="py-16 bg-card">
       <div class="max-w-3xl mx-auto px-6">
         <div class="rounded-2xl border border-border/60 bg-foreground/5 backdrop-blur-sm p-8 shadow-lg text-center">
-        <h2 class="text-2xl md:text-3xl font-semibold mb-4">Was KI-Beratung für Ihr Unternehmen bringt</h2>
-        <div class="space-y-8 text-lg text-muted-foreground">
-          <p>
-            Wir entwickeln gemeinsam eine maßgeschneiderte KI-Strategie, die zu Ihren Geschäftszielen passt. Dabei fokussieren wir uns auf Use Cases mit echtem ROI und begleiten Sie durch den gesamten Implementierungsprozess – ohne unnötigen Overhead.
-          </p>
-          <p>
-            Transparenz und Pragmatismus sind dabei unsere Leitprinzipien: Sie verstehen jederzeit, was möglich ist, was es kostet und welche Ergebnisse Sie erwarten können.
-            Wir arbeiten iterativ, liefern früh Ergebnisse und passen die Strategie basierend auf realem Feedback an.
-          </p>
-          <p>
-            Durch unsere Expertise in modernen KI-Tools und -Plattformen (OpenAI, Claude, Gemini, Custom Models) helfen wir Ihnen, die richtige Technologie für Ihre spezifischen Anforderungen zu finden.
-            Dabei achten wir auf Datenschutz, Compliance und langfristige Wartbarkeit.
-          </p>
-          <div>
-            <h3 class="text-xl font-semibold mb-4 text-foreground">Typische Beratungsschwerpunkte</h3>
-            <ul class="space-y-3 text-left">
-              <li class="p-4 rounded-lg border border-border bg-card">
-                KI-Potenzialanalyse: Identifikation von Quick Wins und strategischen Projekten.
-              </li>
-              <li class="p-4 rounded-lg border border-border bg-card">
-                Tool-Evaluation: Vergleich von KI-Plattformen, APIs und Custom Solutions.
-              </li>
-              <li class="p-4 rounded-lg border border-border bg-card">
-                Prozessoptimierung: Automatisierung von Routineaufgaben mit KI-Unterstützung.
-              </li>
-              <li class="p-4 rounded-lg border border-border bg-card">
-                Change Management: Vorbereitung Ihrer Teams auf KI-gestützte Workflows.
-              </li>
-              <li class="p-4 rounded-lg border border-border bg-card">
-                Pilotprojekte: Schnelle POCs zur Validierung von Business Cases.
-              </li>
-            </ul>
+          <h2 class="text-2xl md:text-3xl font-semibold mb-4">Was KI-Beratung Ihrem Unternehmen bringt</h2>
+          <div class="space-y-8 text-lg text-muted-foreground">
+            <p>
+              Wir entwickeln mit Ihnen eine KI-Strategie, die zu Ihren Geschäftszielen passt. Im Mittelpunkt stehen Anwendungsfälle mit echtem ROI – nicht die neueste Technologie um ihrer selbst willen. Sie wissen jederzeit, was möglich ist, was es kostet und welches Ergebnis Sie erwarten können.
+            </p>
+            <p>
+              Wir arbeiten iterativ: Erste Ergebnisse liegen nach wenigen Wochen vor, die Strategie passen wir anhand von realem Feedback an. Alle Entscheidungen und Empfehlungen dokumentieren wir nachvollziehbar, damit Ihr Team eigenständig weitermachen kann.
+            </p>
+            <div>
+              <h3 class="text-xl font-semibold mb-4 text-foreground">Unsere Beratungsschwerpunkte</h3>
+              <ul class="space-y-3 text-left">
+                {focus.map((f) => (
+                  <li class="p-4 rounded-lg border border-border bg-card">
+                    <strong class="text-foreground">{f.t}:</strong> <span set:html={f.d} />
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <p>
-            Ergebnisse: Klare Roadmap, validierte Use Cases, reduzierte Risiken – und ein Team, das KI-Tools effektiv nutzen kann.
-          </p>
-          <p>
-            Wir dokumentieren alle Erkenntnisse, Entscheidungen und nächsten Schritte transparent.
-            So können Sie jederzeit nachvollziehen, warum welche Empfehlung ausgesprochen wurde und wie Sie eigenständig weitermachen können.
-          </p>
-        </div>
         </div>
       </div>
-      <!-- Wider three-step grid -->
+
+      <!-- Ablauf -->
       <div class="mt-12 max-w-5xl mx-auto px-6">
-        <h3 class="text-xl font-semibold mb-4 text-foreground text-center">Unser Beratungsprozess in drei Schritten</h3>
+        <h2 class="text-2xl md:text-3xl font-semibold mb-6 text-foreground text-center">So läuft unsere KI-Beratung ab</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
-          <div class="p-6 rounded-lg border border-border bg-card">
-            <div class="text-sm font-semibold text-muted-foreground mb-1">Schritt 1</div>
-            <h4 class="text-3xl md:text-2xl font-semibold mb-2">Discovery Workshop</h4>
-            <div class="text-sm text-muted-foreground mb-3">Wir analysieren Ihre Prozesse, Ziele und identifizieren konkrete KI-Potenziale.</div>
-            <ul class="text-sm text-muted-foreground space-y-1 list-disc pl-4">
-              <li>Analyse bestehender Workflows</li>
-              <li>Identifikation von Optimierungspotenzialen</li>
-              <li>Priorisierung nach ROI & Aufwand</li>
-            </ul>
-          </div>
-          <div class="p-6 rounded-lg border border-border bg-card">
-            <div class="text-sm font-semibold text-muted-foreground mb-1">Schritt 2</div>
-            <h4 class="text-3xl md:text-2xl font-semibold mb-2">Strategie & Roadmap</h4>
-            <div class="text-sm text-muted-foreground mb-3">Gemeinsame Entwicklung einer KI-Strategie mit konkreten Meilensteinen.</div>
-            <ul class="text-sm text-muted-foreground space-y-1 list-disc pl-4">
-              <li>Detaillierte Use-Case-Bewertung</li>
-              <li>Tool- & Technologie-Empfehlungen</li>
-              <li>Phasenplan mit Quick Wins</li>
-            </ul>
-          </div>
-          <div class="p-6 rounded-lg border border-border bg-card">
-            <div class="text-sm font-semibold text-muted-foreground mb-1">Schritt 3</div>
-            <h4 class="text-3xl md:text-2xl font-semibold mb-2">Implementierung & Enablement</h4>
-            <div class="text-sm text-muted-foreground mb-3">Begleitung bei Umsetzung und Training Ihrer Teams für nachhaltige Nutzung.</div>
-            <ul class="text-sm text-muted-foreground space-y-1 list-disc pl-4">
-              <li>Pilotprojekt-Begleitung</li>
-              <li>Team-Schulungen & Workshops</li>
-              <li>Performance-Monitoring & Optimierung</li>
-            </ul>
+          {steps.map((st) => (
+            <div class="p-6 rounded-lg border border-border bg-card">
+              <div class="text-sm font-semibold text-muted-foreground mb-1">{st.n}</div>
+              <h3 class="text-3xl md:text-2xl font-semibold mb-2">{st.t}</h3>
+              <div class="text-sm text-muted-foreground mb-3">{st.d}</div>
+              <ul class="text-sm text-muted-foreground space-y-1 list-disc pl-4">
+                {st.li.map((l) => <li>{l}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p class="mt-6 text-center text-lg text-muted-foreground">Nach jeder Phase entscheiden Sie, ob und wie es weitergeht.</p>
+      </div>
+    </section>
+
+    <!-- Compliance -->
+    <section class="py-16 bg-card">
+      <div class="max-w-4xl mx-auto px-6">
+        <div class="rounded-2xl border border-border/60 bg-foreground/5 backdrop-blur-sm p-8 shadow-lg">
+          <h2 class="text-2xl md:text-3xl font-semibold mb-4">Rechtssicher: EU AI Act, DSGVO und Mitbestimmung</h2>
+          <p class="text-lg text-muted-foreground mb-6">
+            KI-Einführung in Deutschland ist auch eine Compliance-Frage. Wir berücksichtigen die rechtlichen Anforderungen von Anfang an, statt sie am Ende nachzurüsten:
+          </p>
+          <ul class="space-y-3 text-lg text-muted-foreground">
+            {compliance.map((c) => (
+              <li class="p-4 rounded-lg border border-border bg-card"><strong class="text-foreground">{c.t}:</strong> {c.d}</li>
+            ))}
+          </ul>
+          <p class="mt-6 text-sm text-muted-foreground">
+            Hinweis: Wir beraten zu technischer und organisatorischer Umsetzung; eine Rechtsberatung ersetzen wir nicht.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rhein-Main, Branchen, Anwendungsfälle -->
+    <section class="py-16 bg-card">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="rounded-2xl border border-border/60 bg-foreground/5 backdrop-blur-sm p-8 shadow-lg">
+          <h2 class="text-2xl md:text-3xl font-semibold mb-6">KI-Beratung für Unternehmen im Rhein-Main-Gebiet</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-lg text-muted-foreground">
+            <div class="space-y-6">
+              <p>
+                Frankfurt ist Finanzplatz, Logistikdrehscheibe und Standort eines starken Mittelstands. Wir beraten Unternehmen in Frankfurt, Offenbach, Eschborn, Bad Homburg, Wiesbaden, Mainz und Darmstadt – vor Ort oder remote.
+              </p>
+              <h3 class="text-xl font-semibold text-foreground">Branchen, die wir besonders gut kennen</h3>
+              <ul class="list-disc pl-5 space-y-2">
+                {industries.map((i) => <li><strong class="text-foreground">{i.t}:</strong> {i.d}</li>)}
+              </ul>
+            </div>
+            <div class="space-y-6">
+              <h3 class="text-xl font-semibold text-foreground">Typische Anwendungsfälle</h3>
+              <ul class="list-disc pl-5 space-y-2">
+                {useCases.map((u) => <li set:html={u} />)}
+              </ul>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Zusatzbereich -->
+    <!-- Technologien + Kosten -->
     <section class="py-16 bg-card">
       <div class="max-w-6xl mx-auto px-6">
         <div class="rounded-2xl border border-border/60 bg-foreground/5 backdrop-blur-sm p-8 shadow-lg">
-          <h2 class="text-2xl md:text-3xl font-semibold mb-6">Mehr über unsere KI-Beratung</h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-lg text-muted-foreground">
             <div class="space-y-6">
-              <p>
-                Unsere Beratung basiert auf jahrelanger Praxiserfahrung mit KI-Projekten in verschiedenen Branchen.
-                Wir kennen die typischen Stolpersteine und wissen, worauf es bei erfolgreicher KI-Integration ankommt.
-              </p>
-              <p>
-                Das bedeutet: Realistische Erwartungen, fokussierte Use Cases und ein klarer Plan für die schrittweise Einführung.
-                Wir vermeiden Hype und konzentrieren uns auf das, was wirklich funktioniert und messbaren Mehrwert schafft.
-              </p>
-              <p>
-                Starten wir mit einem Quick Win – und skalieren systematisch, sobald sich der Erfolg zeigt.
-              </p>
-              <h3 class="text-xl font-semibold text-foreground">Ihre Vorteile auf einen Blick</h3>
+              <h2 class="text-2xl md:text-3xl font-semibold text-foreground">Technologien und KI-Modelle</h2>
+              <p>Wir sind herstellerunabhängig und empfehlen, was zu Ihren Anforderungen an Leistung, Kosten und Datenschutz passt:</p>
               <ul class="list-disc pl-5 space-y-2">
-                <li>Vermeidung kostspieliger Fehlentscheidungen</li>
-                <li>Schnellerer ROI durch fokussierte Umsetzung</li>
-                <li>Praxiserprobte Tool- & Technologieempfehlungen</li>
-                <li>Team-Enablement für eigenständige Nutzung</li>
-                <li>Transparente Dokumentation aller Entscheidungen</li>
+                {tech.map((t) => <li set:html={t} />)}
               </ul>
             </div>
             <div class="space-y-6">
+              <h2 class="text-2xl md:text-3xl font-semibold text-foreground">Kosten und Fördermöglichkeiten</h2>
               <p>
-                Beispiele: Chatbot-Integration, Dokumentenautomatisierung, Predictive Analytics,
-                Content-Generierung, Sentiment-Analyse, KI-gestützte Datenauswertung und Custom AI Agents.
+                Die Kosten einer KI-Beratung hängen vom Umfang ab. Im kostenlosen Erstgespräch erhalten Sie eine transparente Einschätzung.
               </p>
               <p>
-                Compliance & Sicherheit: Wir achten auf DSGVO-Konformität, Datenschutz,
-                Audit-Trails und sichere API-Nutzung. Ihre Daten bleiben geschützt – auch bei Cloud-Services.
+                Für viele kleine und mittlere Unternehmen gibt es öffentliche Förderprogramme für Digitalisierung und KI – auf Bundesebene und speziell in Hessen. Wir prüfen gern mit Ihnen, welche Förderung für Ihr Vorhaben infrage kommt.
               </p>
-              <p>
-                Nächste Schritte: Kostenloses Erstgespräch, Discovery Workshop, dann iterative Umsetzung.
-                Sie entscheiden nach jeder Phase, ob und wie es weitergeht – ohne lange Vertragsbindung.
-              </p>
-              <h3 class="text-xl font-semibold text-foreground">KI-Tools & Plattformen (Auszug)</h3>
-              <ul class="list-disc pl-5 space-y-2">
-                <li>OpenAI (GPT-4, GPT-o1, Embeddings, Whisper)</li>
-                <li>Anthropic Claude (Claude 3.5 Sonnet, Haiku)</li>
-                <li>Google (Gemini, Vertex AI)</li>
-                <li>Vektor-Datenbanken (Pinecone, Weaviate, pgvector)</li>
-              </ul>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <AccordionModule title="Häufige Fragen zur KI-Beratung in Frankfurt" items={faqs} name="faq" />
+
+    <!-- Abschluss -->
+    <section class="py-16 bg-card">
+      <div class="max-w-4xl mx-auto px-6">
+        <div class="rounded-2xl border border-border/60 bg-foreground/5 backdrop-blur-sm p-8 shadow-lg">
+          <h2 class="text-2xl md:text-3xl font-semibold mb-4">Bereit für den nächsten Schritt?</h2>
+          <p class="text-lg text-muted-foreground mb-6">
+            Starten wir mit einem Quick Win und skalieren, sobald sich der Erfolg zeigt. Im kostenlosen Erstgespräch klären wir in 30 Minuten, wo Künstliche Intelligenz in Ihrem Unternehmen den größten Hebel hat – ob in Frankfurt, im Rhein-Main-Gebiet oder darüber hinaus.
+          </p>
+          <h3 class="text-xl font-semibold text-foreground mb-3">Ihre Vorteile auf einen Blick</h3>
+          <ul class="list-disc pl-5 space-y-2 text-lg text-muted-foreground">
+            {benefits.map((b) => <li>{b}</li>)}
+          </ul>
+          <div class="mt-8">
+            <a href="#kontakt" class="inline-flex items-center justify-center px-6 py-3 rounded-[5px] bg-primary text-primary-foreground transition-colors">
+              Erstgespräch anfragen
+            </a>
           </div>
         </div>
       </div>
